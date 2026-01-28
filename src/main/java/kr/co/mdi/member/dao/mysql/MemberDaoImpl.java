@@ -429,6 +429,44 @@ public class MemberDaoImpl extends AbstractJdbcDao implements MemberDao {
 	        throw new RuntimeException("관심 디바이스 삭제 중 오류 발생", e);
 	    }
 	}
+	
+	@Override
+	public void updateUser(MemberDTO member) {
+	    String sql = """
+	        UPDATE member
+	        SET pass = ?, name = ?, email = ?, updated_at = ?
+	        WHERE id = ?
+	    """;
+
+	    try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+	        pstmt.setString(1, member.getPass());
+	        pstmt.setString(2, member.getName());
+	        pstmt.setString(3, member.getEmail());
+	        pstmt.setTimestamp(4, java.sql.Timestamp.valueOf(member.getUpdatedAt()));
+	        pstmt.setString(5, member.getId());
+
+	        pstmt.executeUpdate();
+	    } catch (SQLException e) {
+	        throw new RuntimeException("회원 정보 수정 실패", e);
+	    }
+	}
+
+	@Override
+	public void setUpdateDay(String id, LocalDateTime updatedAt) {
+	    String sql = """
+	        UPDATE member
+	        SET updated_at = ?
+	        WHERE id = ?
+	    """;
+
+	    try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+	        pstmt.setTimestamp(1, java.sql.Timestamp.valueOf(updatedAt));
+	        pstmt.setString(2, id);
+	        pstmt.executeUpdate();
+	    } catch (SQLException e) {
+	        throw new RuntimeException("회원 수정일 업데이트 실패", e);
+	    }
+	}
 
 	
 }

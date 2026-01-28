@@ -1,5 +1,6 @@
 package kr.co.mdi.member.dao;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import kr.co.mdi.cpu.dto.CpuDTO;
@@ -73,5 +74,8 @@ public interface MemberDao {
 	// 관심 디바이스 삭제
 	void deleteDevicePreference(String memberId, int deviceId);
 
+	public void updateUser(MemberDTO member);
+	
+	void setUpdateDay(String id, LocalDateTime updatedAt);
 
 }

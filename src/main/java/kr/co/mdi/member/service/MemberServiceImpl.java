@@ -187,5 +187,40 @@ public class MemberServiceImpl implements MemberService {
 			memberDao.decrementDeviceChoiceCount(deviceId);
 		}
 	}
+	
+	@Override
+	public void setMember(MemberDTO member) {
+	    MemberDTO existing = memberDao.findById(member.getId());
+	    if (existing == null) {
+	        throw new IllegalArgumentException("존재하지 않는 회원입니다.");
+	    }
 
+	    // 비밀번호 변경 여부 확인
+	    if (member.getPass() != null && !member.getPass().isBlank()) {
+	        if (!member.getPass().equals(member.getPassConfirm())) {
+	            throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
+	        }
+	        member.setPass(PasswordUtil.encode(member.getPass()));
+	    } else {
+	        member.setPass(existing.getPass()); // 기존 비밀번호 유지
+	    }
+
+	    // 이름/이메일 값이 없으면 기존 값 유지
+	    if (member.getName() == null || member.getName().isBlank()) {
+	        member.setName(existing.getName());
+	    }
+	    if (member.getEmail() == null || member.getEmail().isBlank()) {
+	        member.setEmail(existing.getEmail());
+	    }
+
+	    // 수정일 갱신
+	    member.setUpdatedAt(LocalDateTime.now());
+
+	    // DAO 호출
+	    memberDao.updateUser(member);
+	    memberDao.setUpdateDay(member.getId(), member.getUpdatedAt());
+	}
+
+
+	
 }

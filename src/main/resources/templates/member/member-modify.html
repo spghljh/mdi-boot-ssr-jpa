@@ -90,7 +90,7 @@
 
                                     
                                     <div class="user_layout_form_line_box2">
-<form name="member" th:action="@{/member-modify(id=${member.id})}" method="post" th:object="${member}">
+<form name="member" th:action="@{/member/modify(id=${member.id})}" method="post" th:object="${member}">
 
     <div class="user_layout_form_line_content_edit_coment">
         <a class="user_layout_form_line_content_edit_coment">가입 <a class="focus_1">ID</a>는 수정이 불가능합니다.</a>
@@ -104,28 +104,28 @@
         <a class="user_layout_form_line_content_edit_coment">변경할 </a><a class="focus_1">비밀번호</a><a class="user_layout_form_line_content_edit_coment"> 를 입력해주세요.</a>
     </div>
     <div class="user_layout_form_line_content_edit">
-        <input type="password" class="user_layout_form_line_content_edit_input" th:field="*{pass}" />
+        <input type="password" class="user_layout_form_line_content_edit_input" th:field="*{pass}" id="pass" />
     </div>
 
     <div class="user_layout_form_line_content_edit_coment">
         <a class="user_layout_form_line_content_edit_coment">변경할 </a><a class="focus_1">비밀번호</a><a class="user_layout_form_line_content_edit_coment"> 를 한번 더 입력해주세요.</a>
     </div>
     <div class="user_layout_form_line_content_edit" style="margin-bottom:40px;">
-        <input type="password" class="user_layout_form_line_content_edit_input" th:field="*{passConfirm}" />
+        <input type="password" class="user_layout_form_line_content_edit_input" th:field="*{passConfirm}" id="passConfirm" />
     </div>
 
     <div class="user_layout_form_line_content_edit_coment">
         <a class="user_layout_form_line_content_edit_coment">변경할 </a><a class="focus_1">이름</a><a class="user_layout_form_line_content_edit_coment"> 을 입력해주세요.</a>
     </div>
     <div class="user_layout_form_line_content">
-        <input type="text" class="user_layout_form_line_content_edit_input" th:field="*{name}" />
+        <input type="text" class="user_layout_form_line_content_edit_input" th:field="*{name}" id="name" />
     </div>
 
     <div class="user_layout_form_line_content_edit_coment">
         <a class="user_layout_form_line_content_edit_coment">변경할 </a><a class="focus_1">이메일</a><a class="user_layout_form_line_content_edit_coment"> 을 입력해주세요.</a>
     </div>
     <div class="user_layout_form_line_content_edit" style="margin-bottom:40px;">
-        <input type="text" class="user_layout_form_line_content_edit_input" th:field="*{email}" />
+        <input type="text" class="user_layout_form_line_content_edit_input" th:field="*{email}" id="email" />
     </div>
 
     <div class="user_layout_form_line_content_edit">
@@ -133,52 +133,6 @@
     </div>
 
 </form>
-
-
-
-
-                                    <script>
-                                    function check_input() {
-                                        if (!document.member.pass.value) {
-                                            alert("비밀번호를 입력하세요!");    
-                                            document.member.pass.focus();
-                                            return;
-                                        }
-                                        if (!document.member.pass_confirm.value) {
-                                            alert("비밀번호 확인을 입력하세요!");    
-                                            document.member.pass_confirm.focus();
-                                            return;
-                                        }
-                                        if (!document.member.name.value) {
-                                            alert("이름을 입력하세요!");    
-                                            document.member.name.focus();
-                                            return;
-                                        }
-                                        if (!document.member.email.value) {
-                                            alert("이메일 주소를 입력하세요!");    
-                                            document.member.email.focus();
-                                            return;
-                                        }
-                                        if (document.member.pass.value != 
-                                                document.member.pass_confirm.value) {
-                                            alert("비밀번호가 일치하지 않습니다.\n다시 입력해 주세요!");
-                                            document.member.pass.focus();
-                                            document.member.pass.select();
-                                            return;
-                                        }
-                                        document.member.submit();
-                                    }
-
-                                    function reset_form() {
-                                        document.member.id.value = "";  
-                                        document.member.pass.value = "";
-                                        document.member.pass_confirm.value = "";
-                                        document.member.name.value = "";
-                                        document.member.email.value = "";
-                                        document.member.id.focus();
-                                        return;
-                                    }
-                                    </script>
 
                                     </div>
 
@@ -215,19 +169,9 @@
 </div><!--div class="ground"-->
 
 
+
+
+
+<script src="/js/member-modify.js"></script>
 </body>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </html>

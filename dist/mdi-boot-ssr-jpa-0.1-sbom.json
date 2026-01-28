@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.4",
-  "serialNumber" : "urn:uuid:e7a5c778-18ba-4e89-a4f9-189d25acf22b",
+  "serialNumber" : "urn:uuid:2cb8c379-1421-4d32-b149-8ea94c1f44a5",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-01-28T02:58:13Z",
+    "timestamp" : "2026-01-28T03:41:47Z",
     "tools" : [
       {
         "vendor" : "OWASP Foundation",

@@ -32,10 +32,16 @@ public class MemberController {
 		return "member/member-register";
 	}
 
+//	@PostMapping("/register")
+//	public String processRegister(@ModelAttribute MemberDTO user) {
+//		userService.registerUser(user);
+//		return "redirect:/login";
+//	}
+	
 	@PostMapping("/register")
 	public String processRegister(@ModelAttribute MemberDTO user) {
-		userService.registerUser(user);
-		return "redirect:/login";
+	    userService.registerUser(user); // DB 저장
+	    return "member/member-register-success"; // 회원가입 완료 페이지로 이동
 	}
 
 	@GetMapping("/check-id")
@@ -142,6 +148,19 @@ public class MemberController {
         model.addAttribute("member", member);
         return "member/member-modify"; // templates/member/member-modify.html
     }
+    
+    @PostMapping("/member/modify")
+    public String processModify(@ModelAttribute MemberDTO member, HttpSession session) {
+        String loginUserId = (String) session.getAttribute("loginUser");
+        if (loginUserId == null) {
+            return "redirect:/login";
+        }
+
+        userService.setMember(member);
+
+        return "redirect:/member/detail";
+    }
+
 
     //
     

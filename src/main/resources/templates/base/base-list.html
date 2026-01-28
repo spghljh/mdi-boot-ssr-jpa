@@ -57,87 +57,33 @@
 <div class="Module1"><!--모듈1-Start-->
 
 <table class="cpulist_table_page1_base" style="margin-bottom:-60px; margin-top:-20px;">
-<tr class="SearchResult_Table_Row_base" style="background : linear-gradient(90deg, rgb(39, 0, 21) 10%, rgb(83, 5, 48) 30%, rgb(94, 32, 70) 50%,  rgb(179, 84, 135) ); height:40px;">   
-
-    <td><div class="total1_base" ><div class="total2_base" style="width : 50px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black; ">순번</a></div></div></td>
-    <td><div class="total1_base"><div class="total2_base" style="width : 110px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">제조사</a></div></div></td>
-    <td><div class="total1_base"><div class="total2_base" style="width : 180px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">명칭</a></div></div></td>
-    <td><div class="total1_base"><div class="total2_base" style="width : 50px; justify-content:center; height:37px;"><a style="color:white; text-shadow:0 0 3px black; margin-right:1px;">코어</a><a style="margin-left:5px;"></a></div></div></td>
-    <td><div class="total1_base"><div class="total2_base" style="width : 60px; justify-content:center; height:37px;"><a style="color:white; text-shadow:0 0 3px black; margin-right:1px;">스레드</a><a style="margin-left:5px;"></a></div></div></td>
-    <td><div class="total1_base"><div class="total2_base" style="width : 120px; justify-content:right; height:37px;"><a style="color:white; text-shadow:0 0 3px black; margin-right:2px;">최고 속도</a><a style="font-size:12px; margin-right:2px; color:white; text-shadow:0 0 3px black;">(Ghz)</a><a style="margin-left:5px; font-size:14px;"></a></div></div></td>
-    <td><div class="total1_base"><div class="total2_base" style="width : 120px; justify-content:right; height:37px;"><a style="color:white; text-shadow:0 0 3px black; margin-right:2px;">기본 속도</a><a style="font-size:12px; margin-right:2px; color:white; text-shadow:0 0 3px black;">(Ghz)</a><a style="margin-left:5px; font-size:14px;"></a></div></div></td>
-
-</tr>
+    <tr class="SearchResult_Table_Row_base" style="background:linear-gradient(90deg, rgb(39,0,21) 10%, rgb(83,5,48) 30%, rgb(94,32,70) 50%, rgb(179,84,135)); height:40px;">
+        <td><div class="total1_base"><div class="total2_base" style="width:50px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">순번</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:110px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">제조사</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:180px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">명칭</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:50px; justify-content:center; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">코어</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:60px; justify-content:center; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">스레드</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:120px; justify-content:right; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">최고속도(Ghz)</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:120px; justify-content:right; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">기본속도(Ghz)</a></div></div></td>
+    </tr>
 </table>
 
 <!--내용-->
 <table class="cpulist_table_page1_base">
     <tr th:each="cpu : ${cpus}" class="SearchResult_Table_Row_base">
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:50px; justify-content:left;">
-                    <a th:text="${cpu.idCpu}"></a>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:110px;">
-                    <div class="manf_cpu_base">
-                        <div class="manf_cpu_base_logo">
-                            <img th:src="@{'/image/' + ${#strings.toLowerCase(cpu.manfCpu)} + '.png'}"
-                                 alt="브랜드 로고"
-                                 style="width:28px; height:28px;" />
-                        </div>
-                        <div class="manf_cpu_base_name">
-                            <a th:text="${cpu.manfCpu}"></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:180px; justify-content:left;">
-                    <a th:text="${cpu.nameCpu}" style="margin-left:5px;"></a>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:50px; justify-content:right;">
-                    <a th:text="${cpu.coreCpu}"></a><a style="margin-left:5px;">C</a>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:60px; justify-content:right;">
-                    <a th:text="${cpu.threadCpu}"></a><a style="margin-left:5px;">T</a>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:120px; justify-content:right;">
-                    <a th:text="${cpu.maxghzCpu}"></a><a style="margin-left:5px; font-size:12px;">Ghz</a>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:120px; justify-content:right;">
-                    <a th:text="${cpu.minghzCpu}"></a><a style="margin-left:5px; font-size:12px;">Ghz</a>
-                </div>
-            </div>
-        </td>
+        <td><div class="total1_base"><div class="total2_base" style="width:50px; justify-content:left;"><a th:text="${cpu.idCpu}"></a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:110px;"><img th:src="@{'/image/' + ${#strings.toLowerCase(cpu.cpuManfName)} + '.png'}" alt="브랜드 로고" style="width:28px; height:28px;"/><a th:text="${cpu.cpuManfName}"></a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:180px; justify-content:left;"><a th:text="${cpu.nameCpu}"></a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:50px; justify-content:right;"><a th:text="${cpu.coreCpu}"></a><a>C</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:60px; justify-content:right;"><a th:text="${cpu.threadCpu}"></a><a>T</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:120px; justify-content:right;"><a th:text="${cpu.maxghzCpu}"></a><a>Ghz</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:120px; justify-content:right;"><a th:text="${cpu.minghzCpu}"></a><a>Ghz</a></div></div></td>
     </tr>
 </table>
 <!--내용-->
 
-
-
 </div><!--모듈1-End-->
+
 
 
 </div><!--div class="Module_Layout_1_1_2_1_2_1"-->
@@ -183,79 +129,36 @@
 <div class="Module1"><!--모듈1-Start-->
 
 <table class="cpulist_table_page1_base" style="margin-bottom:-60px; margin-top:-20px;">
-<tr class="SearchResult_Table_Row_base" style="background : linear-gradient(90deg, rgb(39, 0, 21) 10%, rgb(83, 5, 48) 30%, rgb(94, 32, 70) 50%,  rgb(179, 84, 135) ); height:40px;">   
-	<td><div class="total1_base"><div class="total2_base" style="width : 50px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black; ">순번</a></div></div></td>
-	<td><div class="total1_base"><div class="total2_base" style="width : 120px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black; ">제조사</a></div></div></td>
-    <td><div class="total1_base"><div class="total2_base" style="width : 280px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black; ">명칭</a></div></div></td>
-    <td><div class="total1_base"><div class="total2_base" style="width : 140px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black; ">탑재 프로세서</a><a style="margin-left:5px;"></a></div></div></td>
-    <td><div class="total1_base"><div class="total2_base" style="width : 70px; justify-content:center; height:37px;"><a style="color:white; text-shadow:0 0 3px black; ">유형</a><a style="margin-left:5px;"></a></div></div></td>
-    <td><div class="total1_base"><div class="total2_base" style="width : 50px; justify-content:center; height:37px;"><a style="color:white; text-shadow:0 0 3px black; ">출시</a><a style="margin-left:5px; font-size:14px;"></a></div></div></td>
-</tr>
+    <tr class="SearchResult_Table_Row_base" style="background:linear-gradient(90deg, rgb(39,0,21) 10%, rgb(83,5,48) 30%, rgb(94,32,70) 50%, rgb(179,84,135)); height:40px;">
+        <td><div class="total1_base"><div class="total2_base" style="width:50px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">순번</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:120px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">제조사</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:280px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">명칭</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:140px; justify-content:left; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">탑재 프로세서</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:70px; justify-content:center; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">유형</a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:50px; justify-content:center; height:37px;"><a style="color:white; text-shadow:0 0 3px black;">출시</a></div></div></td>
+    </tr>
 </table>
-
 
 <!--내용-->
 <table class="cpulist_table_page1_base">
     <tr th:each="device : ${devices}" class="SearchResult_Table_Row_base">
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:50px; justify-content:left;">
-                    <a th:text="${device.idDevice}"></a>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:120px;">
-                    <div class="manf_device_base">
-                        <div class="manf_device_base_logo">
-                            <img th:src="@{'/image/' + ${#strings.toLowerCase(device.manfDevice)} + '.png'}"
-                                 alt="브랜드 로고"
-                                 style="width:28px; height:28px;" />
-                        </div>
-                        <div class="manf_device_base_name">
-                            <a th:text="${device.manfDevice}"></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:280px; justify-content:left;">
-                    <a th:text="${device.nameDevice}" style="margin-left:5px;"></a>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:140px; justify-content:left;">
-                    <a th:text="${device.cpuDevice}"></a>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:70px; justify-content:center;">
-                    <a th:text="${device.typeDevice}"></a>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="total1_base">
-                <div class="total2_base" style="width:50px; justify-content:right;">
-                    <a th:text="${device.releaseDevice}"></a>
-                </div>
-            </div>
-        </td>
+        <td><div class="total1_base"><div class="total2_base" style="width:50px; justify-content:left;"><a th:text="${device.idDevice}"></a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:120px;"><img th:src="@{'/image/' + ${#strings.toLowerCase(device.deviceManf.manfDevice)} + '.png'}" alt="브랜드 로고" style="width:28px; height:28px;"/><a th:text="${device.deviceManf.manfDevice}"></a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:280px; justify-content:left;"><a th:text="${device.nameDevice}"></a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:140px; justify-content:left;">
+            <!-- CPU가 null일 경우 대체 표시 -->
+            <a th:if="${device.cpu != null}" th:text="${device.cpu.nameCpu}"></a>
+            <a th:if="${device.cpu == null}"></a>
+        </div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:70px; justify-content:center;"><a th:text="${device.deviceType.typeDevice}"></a></div></div></td>
+        <td><div class="total1_base"><div class="total2_base" style="width:50px; justify-content:right;"><a th:text="${device.releaseDevice}"></a></div></div></td>
     </tr>
 </table>
 <!--내용-->
 
-
-
-
 </div><!--모듈1-End-->
+
+
 
 </div><!--div class="Module_Layout_1_1_2_1_2_1"-->
 </div><!--div class="Module_Layout_1_1_2_1_2"-->

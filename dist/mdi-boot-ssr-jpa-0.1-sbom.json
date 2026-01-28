@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.4",
-  "serialNumber" : "urn:uuid:f8f32d5d-294f-4600-9d80-c689712432de",
+  "serialNumber" : "urn:uuid:e7a5c778-18ba-4e89-a4f9-189d25acf22b",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-01-28T01:14:44Z",
+    "timestamp" : "2026-01-28T02:58:13Z",
     "tools" : [
       {
         "vendor" : "OWASP Foundation",
@@ -48,11 +48,11 @@
     ],
     "component" : {
       "group" : "kr.co.mdi",
-      "name" : "mdi-boot-ssr-pstmt",
+      "name" : "mdi-boot-ssr-jpa",
       "version" : "0.1",
       "description" : "mobile-device-info",
       "licenses" : [ ],
-      "purl" : "pkg:maven/kr.co.mdi/mdi-boot-ssr-pstmt@0.1?type=jar",
+      "purl" : "pkg:maven/kr.co.mdi/mdi-boot-ssr-jpa@0.1?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -64,7 +64,7 @@
         }
       ],
       "type" : "application",
-      "bom-ref" : "pkg:maven/kr.co.mdi/mdi-boot-ssr-pstmt@0.1?type=jar"
+      "bom-ref" : "pkg:maven/kr.co.mdi/mdi-boot-ssr-jpa@0.1?type=jar"
     }
   },
   "components" : [
@@ -1042,6 +1042,7 @@
       "name" : "jakarta.persistence-api",
       "version" : "3.1.0",
       "description" : "Eclipse Enterprise for Java (EE4J) is an open source initiative to create standard APIs, implementations of those APIs, and technology compatibility kits for Java runtimes that enable development, deployment, and management of server-side and cloud-native applications.",
+      "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
@@ -2042,6 +2043,7 @@
       "name" : "spring-data-jpa",
       "version" : "3.5.3",
       "description" : "Spring Data module for JPA repositories.",
+      "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
@@ -2107,6 +2109,7 @@
       "name" : "spring-data-commons",
       "version" : "3.5.3",
       "description" : "Core Spring concepts underpinning every Spring Data module.",
+      "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
@@ -6067,7 +6070,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "pkg:maven/kr.co.mdi/mdi-boot-ssr-pstmt@0.1?type=jar",
+      "ref" : "pkg:maven/kr.co.mdi/mdi-boot-ssr-jpa@0.1?type=jar",
       "dependsOn" : [
         "pkg:maven/org.springframework.boot/spring-boot-starter-data-jpa@3.5.5?type=jar",
         "pkg:maven/org.springframework.boot/spring-boot-starter-thymeleaf@3.5.5?type=jar",

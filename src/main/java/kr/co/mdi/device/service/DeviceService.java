@@ -1,46 +1,36 @@
 package kr.co.mdi.device.service;
 
 import java.util.List;
-import java.util.Map;
 
-import kr.co.mdi.device.dto.DeviceDTO;
+import kr.co.mdi.device.entity.DeviceEntity;
 import kr.co.mdi.device.dto.ManfStatDTO;
+import kr.co.mdi.device.dto.BrandCountDTO;
 
 public interface DeviceService {
 
-	int getTotalDeviceCount();
+    int getTotalDeviceCount();
 
-	List<DeviceDTO> getDeviceList();
+    List<DeviceEntity> getDeviceList();
 
-	DeviceDTO getDeviceById(Integer deviceId);
-	
-	// ----
-	
-	List<DeviceDTO> getDevicesByCpuName(String cpuName);
-	
-	// ----
-	
-	Map<String, Integer> getDeviceCountByBrand(String cpuName);
-	
-	//
-	
-	List<DeviceDTO> getDeviceListByName(String nameDevice);
-	
-	List<DeviceDTO> getHotDeviceList();
+    DeviceEntity getDeviceById(Integer deviceId);
 
-	List<DeviceDTO> getDeviceListByManufacturer(String manfDevice);
-	
-	//
-	
-	List<DeviceDTO> getDeviceListByCpuId(int idCpu);
-	
-	List<ManfStatDTO> getDeviceManufacturerDistribution();
-	
-	List<DeviceDTO> getDeviceListByType(String typeCode);
-	
-	List<DeviceDTO> getDeviceListByReleaseYear(int releaseYear);
-	
-	//
-	
-	List<DeviceDTO> getDeviceListByCpuAndManf(int idCpu, String manfDevice);
+    List<DeviceEntity> getDevicesByCpuName(String cpuName);
+
+    List<DeviceEntity> getDeviceListByName(String nameDevice);
+
+    List<DeviceEntity> getHotDeviceList();
+
+    List<DeviceEntity> getDeviceListByManufacturer(String manfDevice);
+
+    List<DeviceEntity> getDeviceListByCpuId(int idCpu);
+
+    List<ManfStatDTO> getDeviceManufacturerDistribution();
+
+    List<DeviceEntity> getDeviceListByType(String typeCode);
+
+    List<DeviceEntity> getDeviceListByReleaseYear(int releaseYear);
+
+    List<DeviceEntity> getDeviceListByCpuAndManf(int idCpu, String manfDevice);
+
+    List<BrandCountDTO> getDeviceCountByBrand(String cpuName);
 }

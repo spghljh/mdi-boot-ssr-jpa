@@ -1,23 +1,19 @@
 package kr.co.mdi.cpu.dto;
 
 public class CoreStatDTO {
-	private int coreCpu;
-	private int count;
+    private int coreCpu;
+    private long count; // 반드시 long!
 
-	public int getCoreCpu() {
-		return coreCpu;
-	}
+    public CoreStatDTO(int coreCpu, long count) {
+        this.coreCpu = coreCpu;
+        this.count = count;
+    }
 
-	public void setCoreCpu(int coreCpu) {
-		this.coreCpu = coreCpu;
-	}
+    public int getCoreCpu() {
+        return coreCpu;
+    }
 
-	public int getCount() {
-		return count;
-	}
-
-	public void setCount(int count) {
-		this.count = count;
-	}
-
+    public long getCount() {
+        return count;
+    }
 }

@@ -3,31 +3,29 @@ package kr.co.mdi.cpu.service;
 import java.util.List;
 
 import kr.co.mdi.cpu.dto.CoreStatDTO;
-import kr.co.mdi.cpu.dto.CpuDTO;
+import kr.co.mdi.cpu.entity.CpuEntity;
 
 public interface CpuService {
-	int getTotalCpuCount();
+    
+    int getTotalCpuCount();
 
-	List<CpuDTO> getCpuList();
+    List<CpuEntity> getCpuList();
 
-	CpuDTO getCpuById(Integer cpuId);
-	
-	CpuDTO getCpuByName(String nameCpu);
+    CpuEntity getCpuById(Integer cpuId);
+    
+    CpuEntity getCpuByName(String nameCpu);
 
-	// -------
-	
-	List<CpuDTO> getCpuListByName(String nameCpu);
-	
-	List<CpuDTO> getHotCpuList();
-	
-	//
-	
-	List<CpuDTO> getCpuListByManufacturer(String manfCpu);
+    List<CpuEntity> getCpuListByName(String nameCpu);
+    
+    List<CpuEntity> getHotCpuList();
+    
+    List<CpuEntity> getCpuListByManufacturer(String manfCpu);
 
-	List<CpuDTO> getCpuListByCore(int coreCpu);
-	List<CpuDTO> getCpuListByThread(int threadCpu);
-	List<CpuDTO> getCpuListByRelease(int releaseCpu);
+    List<CpuEntity> getCpuListByCore(int coreCpu);
+    
+    List<CpuEntity> getCpuListByThread(int threadCpu);
+    
+    List<CpuEntity> getCpuListByRelease(int releaseCpu);
 
-	List<CoreStatDTO> getCoreCpuDistribution();
-
+    List<CoreStatDTO> getCoreCpuDistribution();
 }

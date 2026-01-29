@@ -7,7 +7,6 @@
 <link rel="stylesheet" th:href="@{/css/page2/index_body.css}">
 <link rel="stylesheet" th:href="@{/css/page2/page2_body.css}">
 <link rel="stylesheet" th:href="@{/css/page2/page0_body_total.css}">
-
 <link rel="stylesheet" th:href="@{/css/page3/page3.css}">
 <title>device_list.html</title>
 </head>
@@ -34,21 +33,21 @@
 <div class="Module_Layout_1_1_2">
 <div class="Module_Layout_1_1_2_1">
 
-        <div class="Module_Layout_1_1_2_1_1" style="margin-left:10px; margin-bottom:1px; margin-top:25px;"> 
+    <div class="Module_Layout_1_1_2_1_1" style="margin-left:10px; margin-top:25px;"> 
         <a class="mdi_a" style="font-size:30px !important;">MobileDeviceInfo</a>
         <a style="font-size:24px !important;">에서 제공하는</a>
         <a class="mdi_a">디바이스 탐색</a>
         <a style="font-size:24px !important;">을 시작하세요.</a>
-        </div>
+    </div>
 
-        <div class="Module_Layout_1_1_2_1_1" style="margin-left:40px; margin-top:10px;">
+    <div class="Module_Layout_1_1_2_1_1" style="margin-left:40px; margin-top:10px;">
         <a>디바이스의 제조사 분포를 확인하거나, 목록에서 직접 탐색할 수 있습니다.</a>
-        </div>
+    </div>
 
 <div class="Module_Layout_1_1_2_1_2">
 <div class="Module_Layout_1_1_2_1_2_1">
 
-<div class="Module1"><!--모듈1-Start-->
+<div class="Module1">
 
 <div style="margin-left:40px;" th:replace="~{fragments/mdi-device-module :: mdiModule2}"></div>
 
@@ -83,14 +82,7 @@
         <div class="total2_name_device">
           <a th:href="@{'/devices/' + ${device.idDevice}}"
              th:text="${device.nameDevice}"
-             style="
-               display:block;
-               font-size:clamp(14px, 2vw, 24px);
-               line-height:1.3;
-               white-space:normal;
-               word-break:break-word;
-               overflow-wrap:break-word;
-             ">
+             style="display:block; font-size:clamp(14px,2vw,24px); line-height:1.3; white-space:normal; word-break:break-word; overflow-wrap:break-word;">
           </a>
         </div>
       </div>
@@ -107,7 +99,7 @@
 
 </table>
 
-</div><!--모듈1-End-->
+</div><!--Module1 End-->
 
 </div>
 </div>

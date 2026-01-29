@@ -10,10 +10,10 @@ public class DeviceTypeEntity {
     @Column(name = "device_type_code")
     private String deviceTypeCode;
 
-    @Column(name = "type_device", nullable = false)
+    @Column(name = "type_device")
     private String typeDevice;
 
-    // Getter / Setter
+    // --- Getter / Setter ---
     public String getDeviceTypeCode() { return deviceTypeCode; }
     public void setDeviceTypeCode(String deviceTypeCode) { this.deviceTypeCode = deviceTypeCode; }
 

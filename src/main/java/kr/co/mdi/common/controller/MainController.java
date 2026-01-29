@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import kr.co.mdi.cpu.entity.CpuEntity;
 import kr.co.mdi.cpu.service.CpuService;
-import kr.co.mdi.device.dto.DeviceDTO;
 import kr.co.mdi.device.entity.DeviceEntity;
 import kr.co.mdi.device.service.DeviceService;
 
@@ -23,7 +22,7 @@ public class MainController {
         this.deviceService = deviceService;
     }
 
- // 메인 페이지
+    // 메인 페이지
     @GetMapping("/")
     public String index(Model model) {
 
@@ -32,6 +31,7 @@ public class MainController {
         model.addAttribute("totalCpuCount", totalCpuCount);
         model.addAttribute("totalDeviceCount", totalDeviceCount);
 
+        // 🔹 DTO 대신 Entity 반환
         List<CpuEntity> hotCpuList = cpuService.getHotCpuList();
         List<DeviceEntity> hotDeviceList = deviceService.getHotDeviceList();
 
@@ -40,7 +40,6 @@ public class MainController {
 
         return "index";
     }
-
 
     // 로그인 페이지
     @GetMapping("/login")

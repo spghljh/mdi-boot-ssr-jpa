@@ -11,10 +11,10 @@ public class CpuEntity {
     @Column(name = "id_cpu")
     private Integer idCpu;
 
-    @Column(name = "name_cpu", nullable = true)
+    @Column(name = "name_cpu")
     private String nameCpu;
 
-    @Column(name = "release_cpu", nullable = false)
+    @Column(name = "release_cpu")
     private Integer releaseCpu;
 
     @Column(name = "core_cpu")
@@ -33,15 +33,15 @@ public class CpuEntity {
     private Integer choiceCpu;
 
     // --- 연관관계 매핑 ---
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cpu_type_code", referencedColumnName = "cpu_type_code")
     private CpuTypeEntity cpuType;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cpu_manf_code", referencedColumnName = "cpu_manf_code")
     private CpuManfEntity cpuManf;
 
-    // getter/setter
+    // --- Getter / Setter ---
     public Integer getIdCpu() { return idCpu; }
     public void setIdCpu(Integer idCpu) { this.idCpu = idCpu; }
 

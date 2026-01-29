@@ -1,34 +1,29 @@
 package kr.co.mdi.cpu.repository;
 
 import java.util.List;
-import java.util.Optional;
-
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
-
 import kr.co.mdi.cpu.entity.CpuEntity;
-import kr.co.mdi.cpu.dto.CoreStatDTO;
+import kr.co.mdi.cpu.entity.CoreStatEntity;
 
-@Repository
 public interface CpuRepository extends JpaRepository<CpuEntity, Integer> {
-
-    Optional<CpuEntity> findByNameCpu(String nameCpu);
 
     List<CpuEntity> findByNameCpuContaining(String nameCpu);
 
-    List<CpuEntity> findByCpuManf_ManfCpu(String manfCpu);
+    // 연관 엔티티 CpuManfEntity의 필드 cpuManfCode 기준 검색
+    List<CpuEntity> findByCpuManf_CpuManfCode(String cpuManfCode);
+
+    // 연관 엔티티 CpuTypeEntity의 필드 cpuTypeCode 기준 검색
+    List<CpuEntity> findByCpuType_CpuTypeCode(String cpuTypeCode);
 
     List<CpuEntity> findByCoreCpu(int coreCpu);
-
     List<CpuEntity> findByThreadCpu(int threadCpu);
-
     List<CpuEntity> findByReleaseCpu(int releaseCpu);
 
-    List<CpuEntity> findByChoiceCpuGreaterThan(int choiceCpu);
+    List<CpuEntity> findTop10ByChoiceCpuGreaterThanOrderByChoiceCpuDesc(int minChoiceCpu);
 
-    // CoreStatDTO는 Projection으로 매핑
-    @Query("SELECT new kr.co.mdi.cpu.dto.CoreStatDTO(c.coreCpu, COUNT(c)) " +
-           "FROM CpuEntity c GROUP BY c.coreCpu")
-    List<CoreStatDTO> getCoreCpuDistribution();
+    // Projection DTO 반환
+    @Query("SELECT new kr.co.mdi.cpu.entity.CoreStatEntity(c.coreCpu, COUNT(c)) " +
+           "FROM CpuEntity c GROUP BY c.coreCpu ORDER BY c.coreCpu")
+    List<CoreStatEntity> getCoreCpuDistribution();
 }

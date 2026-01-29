@@ -1,14 +1,14 @@
 package kr.co.mdi.cpu.service;
 
 import java.util.List;
-
 import org.springframework.stereotype.Service;
-
-import kr.co.mdi.cpu.dto.CoreStatDTO;
+import org.springframework.transaction.annotation.Transactional;
 import kr.co.mdi.cpu.entity.CpuEntity;
+import kr.co.mdi.cpu.entity.CoreStatEntity;
 import kr.co.mdi.cpu.repository.CpuRepository;
 
 @Service
+@Transactional(readOnly = true)
 public class CpuServiceImpl implements CpuService {
 
     private final CpuRepository cpuRepository;
@@ -34,7 +34,7 @@ public class CpuServiceImpl implements CpuService {
 
     @Override
     public CpuEntity getCpuByName(String nameCpu) {
-        return cpuRepository.findByNameCpu(nameCpu).orElse(null);
+        return cpuRepository.findByNameCpuContaining(nameCpu).stream().findFirst().orElse(null);
     }
 
     @Override
@@ -44,12 +44,17 @@ public class CpuServiceImpl implements CpuService {
 
     @Override
     public List<CpuEntity> getHotCpuList() {
-        return cpuRepository.findByChoiceCpuGreaterThan(5);
+        return cpuRepository.findTop10ByChoiceCpuGreaterThanOrderByChoiceCpuDesc(0);
     }
 
     @Override
-    public List<CpuEntity> getCpuListByManufacturer(String manfCpu) {
-        return cpuRepository.findByCpuManf_ManfCpu(manfCpu);
+    public List<CpuEntity> getCpuListByManufacturerCode(String cpuManfCode) {
+        return cpuRepository.findByCpuManf_CpuManfCode(cpuManfCode);
+    }
+
+    @Override
+    public List<CpuEntity> getCpuListByTypeCode(String cpuTypeCode) {
+        return cpuRepository.findByCpuType_CpuTypeCode(cpuTypeCode);
     }
 
     @Override
@@ -68,7 +73,7 @@ public class CpuServiceImpl implements CpuService {
     }
 
     @Override
-    public List<CoreStatDTO> getCoreCpuDistribution() {
+    public List<CoreStatEntity> getCoreCpuDistribution() {
         return cpuRepository.getCoreCpuDistribution();
     }
 }

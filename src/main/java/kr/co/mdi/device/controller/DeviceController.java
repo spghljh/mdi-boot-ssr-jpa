@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import kr.co.mdi.device.entity.DeviceEntity;
-import kr.co.mdi.device.dto.ManfStatDTO;
+import kr.co.mdi.device.entity.ManfStatEntity;
 import kr.co.mdi.device.service.DeviceService;
 
 @Controller
@@ -25,7 +25,7 @@ public class DeviceController {
     @GetMapping("/devices")
     public String deviceList(Model model) {
         List<DeviceEntity> deviceList = deviceService.getDeviceList();
-        List<ManfStatDTO> manfStats = deviceService.getDeviceManufacturerDistribution();
+        List<ManfStatEntity> manfStats = deviceService.getDeviceManufacturerDistribution();
 
         int totalDeviceCount = deviceList.size();
 
@@ -39,19 +39,19 @@ public class DeviceController {
     // DEVICE 상세 페이지
     @GetMapping("/devices/{deviceId}")
     public String deviceDetail(@PathVariable Integer deviceId, Model model) {
-        DeviceEntity device = deviceService.getDeviceById(deviceId); // 상세 정보 조회
+        DeviceEntity device = deviceService.getDeviceById(deviceId);
 
         if (device == null) {
             return "error/404";
         }
 
         model.addAttribute("device", device);
-        model.addAttribute("typeDevice", device.getDeviceType().getTypeDevice());
+        model.addAttribute("typeDevice", device.getDeviceType() != null ? device.getDeviceType().getTypeDevice() : null);
 
         return "device/device-detail-current";
     }
 
-    // DEVICE 검색
+    // DEVICE 검색 페이지
     @GetMapping("/search/device")
     public String searchDevice(@RequestParam("catgo") String catgo,
                                @RequestParam("search") String search,

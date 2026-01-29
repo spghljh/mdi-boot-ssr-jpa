@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.4",
-  "serialNumber" : "urn:uuid:2cb8c379-1421-4d32-b149-8ea94c1f44a5",
+  "serialNumber" : "urn:uuid:85e8bf4a-e2c9-4af0-ac87-87205bd9d03f",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-01-28T03:41:47Z",
+    "timestamp" : "2026-01-29T13:09:46Z",
     "tools" : [
       {
         "vendor" : "OWASP Foundation",
@@ -2109,7 +2109,6 @@
       "name" : "spring-data-commons",
       "version" : "3.5.3",
       "description" : "Core Spring concepts underpinning every Spring Data module.",
-      "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
@@ -3776,7 +3775,6 @@
       "name" : "spring-webmvc",
       "version" : "6.2.10",
       "description" : "Spring Web MVC",
-      "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",

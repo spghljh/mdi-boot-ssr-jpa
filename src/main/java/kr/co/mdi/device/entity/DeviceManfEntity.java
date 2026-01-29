@@ -10,10 +10,10 @@ public class DeviceManfEntity {
     @Column(name = "device_manf_code")
     private String deviceManfCode;
 
-    @Column(name = "manf_device", nullable = false)
+    @Column(name = "manf_device")
     private String manfDevice;
 
-    // Getter / Setter
+    // --- Getter / Setter ---
     public String getDeviceManfCode() { return deviceManfCode; }
     public void setDeviceManfCode(String deviceManfCode) { this.deviceManfCode = deviceManfCode; }
 
